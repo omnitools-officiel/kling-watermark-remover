@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Studio Privé — Segments & Inpainting</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Studio Privé</h1>
+    <p class="hint">Découpage par segments + worker GPU (0 tache) ou repli local.</p>
+
+    <section class="card">
+      <label class="field">
+        <span>Vidéo source</span>
+        <input id="videoInput" type="file" accept="video/*" />
+      </label>
+
+      <div class="grid">
+        <label class="field">
+          <span>Segment (secondes)</span>
+          <input id="chunkSeconds" type="number" min="3" max="20" value="8" />
+        </label>
+        <label class="field">
+          <span>Mode</span>
+          <select id="modeSelect">
+            <option value="api">Worker GPU (inpainting)</option>
+            <option value="local-blur">Repli local : Flouter</option>
+            <option value="local-crop">Repli local : Rogner</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>URL Worker GPU (/clean)</span>
+          <input id="apiUrl" type="url" placeholder="https://ton-worker.example.com/clean" />
+        </label>
+        <label class="field">
+          <span>Clé API privée (Header X-API-Key)</span>
+          <input id="apiKey" type="password" placeholder="optionnel" />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span>X (%)</span>
+          <input id="roiX" type="number" min="0" max="100" value="72" />
+        </label>
+        <label class="field">
+          <span>Y (%)</span>
+          <input id="roiY" type="number" min="0" max="100" value="82" />
+        </label>
+        <label class="field">
+          <span>Largeur (%)</span>
+          <input id="roiW" type="number" min="1" max="100" value="24" />
+        </label>
+        <label class="field">
+          <span>Hauteur (%)</span>
+          <input id="roiH" type="number" min="1" max="100" value="14" />
+        </label>
+      </div>
+
+      <button id="startBtn" type="button">Traiter la vidéo</button>
+      <progress id="progressBar" value="0" max="100"></progress>
+      <p id="status" class="status">En attente d'un fichier.</p>
+    </section>
+
+    <section class="card">
+      <h2>Aperçu & Segments</h2>
+      <video id="previewVideo" controls playsinline></video>
+      <ul id="resultsList" class="results"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
